@@ -6,10 +6,10 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  // Provisoire : à remplacer par le nom de domaine définitif une fois réservé.
+  // Domaine définitif (interieurdesigntahiti.com), DNS et certificat SSL actifs.
   // Sert de base aux URLs canoniques, aux balises Open Graph (SEO) et au
   // sitemap généré automatiquement (@astrojs/sitemap, voir integrations).
-  site: 'https://interieur-design.pf',
+  site: 'https://www.interieurdesigntahiti.com',
   integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()],

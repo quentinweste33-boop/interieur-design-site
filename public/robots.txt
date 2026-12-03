@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://interieur-design.pf/sitemap-index.xml
+Sitemap: https://www.interieurdesigntahiti.com/sitemap-index.xml
