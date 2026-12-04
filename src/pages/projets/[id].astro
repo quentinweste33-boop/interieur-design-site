@@ -128,7 +128,7 @@ const paragraphs = project.body ?? [project.description];
 
     <div class="mt-24 md:mt-32">
       <BrandDivider class="mb-20 md:mb-24" />
-      <ProjectPhotoGallery photos={project.photos} />
+      <ProjectPhotoGallery photos={project.photos} spaced={project.gallerySpacing} />
     </div>
   </section>
 </BaseLayout>

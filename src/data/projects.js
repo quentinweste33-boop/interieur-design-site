@@ -359,6 +359,10 @@ export const projects = [
     cover: boraPhotos[0].src,
     images: boraPhotos.map((p) => p.src),
     photos: boraPhotos,
+    // Demande de Nathalie (mail du 2026-12-04) : aérer les photos de ce
+    // projet, qui étaient trop collées les unes aux autres — voir prop
+    // `spaced` de ProjectPhotoGallery.
+    gallerySpacing: true,
   },
   {
     // Vrai projet, texte et photo repris du site officiel de la cliente
@@ -381,8 +385,13 @@ export const projects = [
     photos: maisonIndividuellePhotos,
   },
   {
+    // Fusion "Agence de communication" + "Concept" (retour de Nathalie,
+    // mail du 2026-12-04) : les deux fiches décrivaient en réalité le même
+    // projet (même agence, identité bois clair / jaune / noir), d'où la
+    // redondance qu'elle a signalée — regroupées ici en une seule fiche.
+    // Nom affiché sur la photo de couverture (bannerName) : "CONCEPT".
     id: "agence-communication-bureaux",
-    nom: null,
+    nom: "CONCEPT",
     title: "Agence de communication",
     subtitle: "Bureaux, 15 postes sur 80 m².",
     category: "bureaux",
@@ -394,25 +403,8 @@ export const projects = [
       "Transformer une surface contrainte en un espace de travail vivant, fonctionnel et singulier : c'est là que notre expertise prend tout son sens.",
     ],
     cover: agencePhotos[0].src,
-    images: agencePhotos.map((p) => p.src),
-    photos: agencePhotos,
-  },
-  {
-    // Nouveau projet "Concept" (Bureaux/Workspaces), photos reçues de la
-    // cliente le 2026-11-08. Lieu, année, surface et mission non
-    // communiqués : champs volontairement absents (même convention
-    // qu'InterContinental Bora Bora ci-dessus) — à confirmer avec Nathalie.
-    id: "concept",
-    nom: "Concept",
-    title: "Concept",
-    subtitle: "Bureaux, noir et jaune.",
-    category: "bureaux",
-    description:
-      "Un espace de bureaux où le bois clair et le jaune graphique structurent la circulation, du mobilier sur mesure jusqu'à la kitchenette.",
-    cover: conceptPhotos[0].src,
-    images: conceptPhotos.map((p) => p.src),
-    photos: conceptPhotos,
-
+    images: [...agencePhotos, ...conceptPhotos].map((p) => p.src),
+    photos: [...agencePhotos, ...conceptPhotos],
   },
   {
     // Projet "HINA" (Retail), nom officiel donné par Nathalie (mail du

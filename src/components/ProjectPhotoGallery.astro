@@ -25,9 +25,13 @@ interface Photo {
 
 interface Props {
   photos: Photo[];
+  // Espacement optionnel entre les photos (par défaut : bord à bord, voir
+  // plus haut). Ajouté à la demande de Nathalie pour InterContinental Bora
+  // Bora, dont les photos étaient "trop les unes contre les autres".
+  spaced?: boolean;
 }
 
-const { photos } = Astro.props;
+const { photos, spaced = false } = Astro.props;
 
 const isWide = (p: Photo) => p.width > p.height && p.width >= 1600;
 
@@ -46,7 +50,7 @@ for (let i = 0; i < photos.length; i++) {
 }
 ---
 
-<div class="space-y-0" data-photo-gallery>
+<div class={spaced ? "space-y-4 md:space-y-6" : "space-y-0"} data-photo-gallery>
   {
     rows.map((row) => {
       const single = row.length === 1;
@@ -58,7 +62,7 @@ for (let i = 0; i < photos.length; i++) {
               ? wide
                 ? ""
                 : "mx-auto md:w-1/2"
-              : "grid grid-cols-1 items-center gap-0 md:grid-cols-2"
+              : `grid grid-cols-1 items-center md:grid-cols-2 ${spaced ? "gap-4 md:gap-6" : "gap-0"}`
           }
           data-reveal-photo
         >
