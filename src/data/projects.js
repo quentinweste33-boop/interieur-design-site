@@ -117,7 +117,15 @@ const niuPhotos = (() => {
     photo(f, "02", 2000, 1333, `${t} — réception : banque d'accueil en bois clair rétroéclairée, suspensions en bois tourné`),
     photo(f, "03", 2000, 1333, `${t} — salle de petit-déjeuner : mur à motif graphique « NIU », tables et chaises en rotin tressé`),
     photo(f, "04", 1800, 1200, `${t} — buffet du petit-déjeuner, mur à motif graphique et suspensions en rotin`),
-    photo(f, "05", 1024, 768, `${t} — chambre, vue d'ensemble`),
+    // La 5e photo du lot original (réception, vue grand angle) a été écartée
+    // en vérifiant sa résolution (demande de Quentin, 2026-12-04, sur la
+    // qualité d'image du site) : une personne parfaitement identifiable (de
+    // dos) y est visible au premier plan, ce qui contredit la convention du
+    // site (aucune personne visible dans les autres galeries, cf. ATN plus
+    // haut) — contrairement à la photo Villa UUPA, celle-ci n'est pas floutée.
+    // Sa légende d'origine ("chambre, vue d'ensemble") ne correspondait de
+    // toute façon pas au contenu réel (une réception). À réintégrer sur
+    // simple demande si Nathalie confirme que ça ne pose pas de problème.
   ];
 })();
 
