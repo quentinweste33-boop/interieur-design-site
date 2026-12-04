@@ -246,15 +246,14 @@ const sagePhotos = (() => {
   ];
 })();
 
-// "Villa UUPA" : dossier renvoyé par Nathalie le 2026-12-04 (swisstransfer,
-// 7 fichiers) pour compléter la fiche fusionnée "Maison Sage". La 1ère
-// photo (vue d'ensemble salon/cuisine) montre une personne en mouvement
-// floutée au second plan, non identifiable — Nathalie a confirmé le
-// 2026-12-04 que ça ne posait pas de problème, réintégrée.
-// Lien réel avec la maison Sage/Nicolas-et-Manon non confirmé par Nathalie :
-// elle a demandé le regroupement, le style (bois clair, tiki, piscine à
-// débordement) est cohérent mais pas identique aux autres photos du
-// projet — à vérifier si besoin.
+// "Villa UUPA" : à l'origine ajoutée à la fiche fusionnée "Maison Sage" sur
+// la base de l'e-mail de Nathalie du 2026-12-04 (elle renvoyait ce dossier
+// swisstransfer pour "compléter" ce qu'on croyait être le même projet).
+// Correction de Quentin (2026-12-04, après vérification sur le site en
+// ligne) : UUPA est en réalité un projet à part entière, une maison à
+// Mahina conçue par Nathalie en 2019 — rien à voir avec la maison Sage/
+// Moorea. Photos désormais utilisées pour leur propre fiche projet
+// ci-dessous (voir plus bas, id "villa-uupa") et retirées de Maison Sage.
 const villaUupaPhotos = (() => {
   const f = "villa-uupa";
   const t = "Villa UUPA";
@@ -267,24 +266,34 @@ const villaUupaPhotos = (() => {
   ];
 })();
 
+// Vérification (hash perceptuel) demandée par Quentin le 2026-12-04 après
+// avoir repéré une paire de photos identiques côte à côte sur la fiche en
+// ligne : "maison-particuliere" et "sage" sont bien les 2 reportages photo
+// du MÊME projet (logique, vu que Nathalie avait créé 3 fiches en double
+// pour ce même projet) et partagent 3 photos strictement identiques
+// (même cadrage, même instant) : 02≈sage/03, 05≈sage/01 (la paire visible
+// sur la capture d'écran), 10≈sage/02. Dans chaque paire la version "sage"
+// est nettement plus nette (vérifié par variance de Laplacien) : c'est
+// elle qui est conservée, l'équivalent "maison-particuliere" est laissé de
+// côté (fichier conservé sur le disque, juste exclu de la galerie).
+//
 // La galerie (ProjectPhotoGallery) affiche en plein cadre toute photo
 // paysage >= 1600px et n'accole en duo 2 colonnes que les photos qui se
-// suivent et ne sont PAS dans ce cas. Une simple concaténation
-// maisonPhotos + sagePhotos + villaUupaPhotos (très majoritairement des
-// paysages HD depuis la mise à niveau de résolution du 2026-12-04) ne
-// laissait quasiment plus aucun duo 2 colonnes (24 photos sur 26 en plein
-// cadre à la suite) : effet "mur de grandes photos" signalé par Quentin
-// après avoir visité la fiche en ligne. Ordre réagencé ci-dessous pour
-// rapprocher les photos "portrait" deux par deux (5 duos répartis sur
-// toute la galerie) et retrouver l'alternance façon lauragonzalez.fr,
-// sans changer le contenu ni la provenance des photos.
+// suivent et ne sont PAS dans ce cas : l'ordre ci-dessous intercale les
+// deux reportages pour répartir les 4 duos possibles (8 photos "portrait"
+// au total) sur toute la galerie, au lieu de les laisser groupés par lot,
+// et retrouver l'alternance façon lauragonzalez.fr.
 const sageGalleryPhotos = [
-  maisonPhotos[1], maisonPhotos[0], maisonPhotos[2], maisonPhotos[3],
-  maisonPhotos[5], maisonPhotos[6], maisonPhotos[7], maisonPhotos[8], maisonPhotos[9], maisonPhotos[4],
-  sagePhotos[0], sagePhotos[1], sagePhotos[2], sagePhotos[3],
-  sagePhotos[5], sagePhotos[4], sagePhotos[6], sagePhotos[7], sagePhotos[8], sagePhotos[9],
-  villaUupaPhotos[0], villaUupaPhotos[1], villaUupaPhotos[2], villaUupaPhotos[3],
-  sagePhotos[10], villaUupaPhotos[4],
+  maisonPhotos[3], maisonPhotos[5],
+  maisonPhotos[0], maisonPhotos[2],
+  maisonPhotos[6], maisonPhotos[7],
+  sagePhotos[0], sagePhotos[4],
+  maisonPhotos[8],
+  sagePhotos[1],
+  sagePhotos[6], sagePhotos[8],
+  sagePhotos[2], sagePhotos[3],
+  sagePhotos[9], sagePhotos[10],
+  sagePhotos[5], sagePhotos[7],
 ];
 
 const salleDeBainsClaudiaPhotos = (() => {
@@ -400,6 +409,20 @@ export const projects = [
     // projet (même agence, identité bois clair / jaune / noir), d'où la
     // redondance qu'elle a signalée — regroupées ici en une seule fiche.
     // Nom affiché sur la photo de couverture (bannerName) : "CONCEPT".
+    //
+    // Check-up demandé par Quentin le 2026-12-04 (après avoir repéré un
+    // doublon sur la fiche "Maison Sage") : vérification par hash perceptuel
+    // sur l'ensemble du site, qui a révélé le même problème ici, en pire —
+    // 5 des 6 photos "agence-communication-bureaux" sont en réalité des
+    // doublons strict (même cadrage, même instant) de 5 photos du dossier
+    // "concept" (logique, les deux fiches décrivaient déjà le même projet).
+    // Dans chaque paire la version "concept" est nettement plus nette
+    // (vérifié par variance de Laplacien) : ce sont les 8 photos "concept"
+    // (toutes uniques) + la seule photo "agence-communication-bureaux" sans
+    // équivalent (précisément la photo "06", détail des pieds de table) qui sont
+    // conservées ci-dessous, soit 9 photos au lieu de 14. Les 5 fichiers
+    // "agence-communication-bureaux" devenus redondants restent sur le
+    // disque, simplement exclus de la galerie.
     id: "agence-communication-bureaux",
     nom: "CONCEPT",
     title: "Agence de communication",
@@ -412,9 +435,11 @@ export const projects = [
       "L'enjeu était de donner de l'ampleur à l'espace tout en créant différents univers de travail, sans perdre la cohérence d'ensemble. Le mobilier, les circulations, les matériaux et les éléments graphiques ont ainsi été pensés comme un véritable prolongement de l'identité de l'agence.",
       "Transformer une surface contrainte en un espace de travail vivant, fonctionnel et singulier : c'est là que notre expertise prend tout son sens.",
     ],
-    cover: agencePhotos[0].src,
-    images: [...agencePhotos, ...conceptPhotos].map((p) => p.src),
-    photos: [...agencePhotos, ...conceptPhotos],
+    // Couverture : la même image que l'ancien cover (agencePhotos[0]),
+    // mais via sa version "concept" plus nette (voir commentaire ci-dessus).
+    cover: conceptPhotos[5].src,
+    images: [...conceptPhotos, agencePhotos[5]].map((p) => p.src),
+    photos: [...conceptPhotos, agencePhotos[5]],
   },
   {
     // Projet "HINA" (Retail), nom officiel donné par Nathalie (mail du
@@ -493,8 +518,13 @@ export const projects = [
     // Fusion (retour de Nathalie, mail du 2026-12-04) : "sage",
     // "maison-particulière" et "maison-individuelle" étaient 3 fiches pour
     // un seul et même projet d'après elle — regroupées ici sous "Maison
-    // Sage", photos combinées (sage + maison-particulière + Villa UUPA),
-    // nom affiché sur la couverture : "MAISON SAGE".
+    // Sage", nom affiché sur la couverture : "MAISON SAGE". Villa UUPA,
+    // un temps ajoutée ici sur la base d'un autre e-mail de Nathalie, a été
+    // retirée et déplacée vers sa propre fiche (voir plus bas) : Quentin a
+    // confirmé le 2026-12-04 qu'il s'agit d'un projet distinct (maison à
+    // Mahina, 2019). 3 photos strictement en double entre les dossiers
+    // "sage" et "maison-particulière" ont aussi été repérées et dédoublonnées
+    // (voir le commentaire au-dessus de `sageGalleryPhotos`).
     id: "sage",
     nom: "MAISON SAGE",
     title: "Maison Sage",
@@ -514,6 +544,27 @@ export const projects = [
     cover: maisonPhotos[6].src,
     images: sageGalleryPhotos.map((p) => p.src),
     photos: sageGalleryPhotos,
+  },
+  {
+    // "Villa UUPA" (Mahina, 2019) : projet distinct de "Maison Sage", avec
+    // lequel il avait été confondu un temps (voir commentaire plus haut) —
+    // confirmé par Quentin le 2026-12-04. Pas de nom de marque/bannière
+    // confirmé par Nathalie (nom: null, cf. convention ATN/HINA/BORA ci-
+    // dessus) et pas de texte de présentation fourni : description ci-
+    // dessous rédigée à partir des photos seules, à faire valider/ajuster
+    // par Nathalie. Année, surface et mission non communiquées.
+    id: "villa-uupa",
+    nom: null,
+    title: "Villa UUPA",
+    subtitle: "Villa, Mahina.",
+    category: "residentiel",
+    location: "Mahina",
+    year: "2019",
+    description:
+      "Une villa bleu nuit et bois clair à Mahina : cuisine sur mesure à liseré doré, bureau-bibliothèque dominé par un tiki sculpté et ouvert sur une piscine à débordement face à l'océan.",
+    cover: villaUupaPhotos[0].src,
+    images: villaUupaPhotos.map((p) => p.src),
+    photos: villaUupaPhotos,
   },
   {
     // "SDB Zen" (mail de Nathalie) = Salle de bains Claudia-Zen, citée dans

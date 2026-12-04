@@ -36,7 +36,7 @@ export const realisations = [
   {
     title: "Agence de communication",
     category: "Bureaux/Tertiaire",
-    image: "/images/agence-communication-bureaux/01.jpg",
+    image: "/images/concept/06.jpg",
     projectId: "agence-communication-bureaux",
   },
 ];
