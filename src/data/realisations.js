@@ -4,10 +4,10 @@
 // desktop (2 cartes à la fois) soit variée.
 export const realisations = [
   {
-    title: "Maison Individuelle",
+    title: "Résidence privée",
     category: "Résidentiels",
-    image: "/images/maison-individuelle/cover.jpg",
-    projectId: "maison-individuelle",
+    image: "/images/villa-bora-bora/01.jpg",
+    projectId: "villa-bora-bora",
   },
   {
     title: "Niu Beach Hôtel Moorea",
@@ -22,10 +22,10 @@ export const realisations = [
     projectId: "intercontinental-bora-bora-lobby",
   },
   {
-    title: "Maison particulière",
+    title: "Maison Sage",
     category: "Résidentiels",
     image: "/images/maison-particuliere/07.jpg",
-    projectId: "maison-particuliere",
+    projectId: "sage",
   },
   {
     title: "Hôtel Le Tahiti",

@@ -144,11 +144,6 @@ const maisonPhotos = (() => {
 // ailleurs (cartes, accueil) et sert de repli tant que `nom` est absent
 // (voir bannerName dans pages/projets/[id].astro). En attente des 7 noms
 // côté cliente : ne pas en inventer.
-const maisonIndividuellePhotos = (() => {
-  const f = "maison-individuelle";
-  const t = "Maison Individuelle, Punaauia";
-  return [photo(f, "cover", 1600, 1200, `${t} — vue d'ensemble`)];
-})();
 
 const sofitelPhotos = (() => {
   const f = "sofitel-kia-ora";
@@ -238,6 +233,26 @@ const sagePhotos = (() => {
   ];
 })();
 
+// "Villa UUPA" : dossier renvoyé par Nathalie le 2026-12-04 (swisstransfer,
+// 7 fichiers) pour compléter la fiche fusionnée "Maison Sage" — voir plus
+// bas. 5 photos reçues dans ce lot ; la 1ère (vue d'ensemble salon/cuisine)
+// écartée car une personne en mouvement (floutée) est visible au second
+// plan, comme pour ATN (voir plus haut) — à réintégrer sur simple demande.
+// Lien réel avec la maison Sage/Nicolas-et-Manon non confirmé par Nathalie :
+// elle a demandé le regroupement, le style (bois clair, tiki, piscine à
+// débordement) est cohérent mais pas identique aux autres photos du
+// projet — à vérifier si besoin.
+const villaUupaPhotos = (() => {
+  const f = "villa-uupa";
+  const t = "Villa UUPA";
+  return [
+    photo(f, "02", 2576, 1717, `${t} — cuisine : façade bleu nuit à liseré doré, niche en bois ouverte, four et réfrigérateur encastrés`),
+    photo(f, "03", 2576, 1717, `${t} — cuisine, vue d'ensemble vers le salon et la bibliothèque vitrée`),
+    photo(f, "04", 2576, 1772, `${t} — bureau : bibliothèque sur mesure, tiki sculpté, vue sur la piscine à débordement et l'océan`),
+    photo(f, "05", 1717, 2576, `${t} — détail : tiki en bois, jarres en verre et fougère tropicale à la fenêtre`),
+  ];
+})();
+
 const salleDeBainsClaudiaPhotos = (() => {
   const f = "salle-de-bains-claudia";
   const t = "Salle de bains Claudia";
@@ -254,25 +269,6 @@ const salleDeBainsClaudiaPhotos = (() => {
 })();
 
 export const projects = [
-  {
-    id: "maison-particuliere",
-    nom: null,
-    title: "Maison particulière",
-    subtitle: "Créer un écrin entre architecture et nature.",
-    category: "residentiel",
-    body: [
-      "À partir d'une maison aux volumes relativement classiques, nous avons imaginé un univers authentique, généreux et profondément connecté à son environnement.",
-      "L'objectif était de transformer les espaces sans les dénaturer, en leur apportant davantage de caractère, de profondeur et de respiration. Les matières naturelles, les lignes graphiques et les détails sur mesure viennent structurer les pièces tout en conservant une sensation de simplicité.",
-      "Mais le véritable fil conducteur du projet est la végétation.",
-      "Les jardins deviennent de véritables éléments d'architecture. Ils s'invitent dans les espaces de vie, accompagnent les circulations et créent des perspectives depuis l'intérieur. Dans la salle de bains, le jardin tropical devient même une pièce à part entière : la douche s'ouvre sur un écrin végétal et minéral, offrant une expérience presque extérieure.",
-      "Dans la chambre, un mur graphique habillé de matière et souligné de détails métalliques donne une nouvelle identité à l'espace, tandis que les ouvertures et les perspectives maintiennent un lien permanent avec les extérieurs.",
-      "Nous avons ainsi transformé une maison assez ordinaire en un lieu singulier, spacieux et vivant, où l'architecture intérieure dialogue en permanence avec la nature.",
-    ],
-    // Couverture : la piscine à débordement (07), la vue « effet wow » du brief.
-    cover: maisonPhotos[6].src,
-    images: maisonPhotos.map((p) => p.src),
-    photos: maisonPhotos,
-  },
   {
     id: "hotel-le-tahiti-arue",
     nom: null,
@@ -363,26 +359,6 @@ export const projects = [
     // projet, qui étaient trop collées les unes aux autres — voir prop
     // `spaced` de ProjectPhotoGallery.
     gallerySpacing: true,
-  },
-  {
-    // Vrai projet, texte et photo repris du site officiel de la cliente
-    // (interieurdesigntahiti.com/projet-maison-individuelle) — une photo
-    // représentative choisie dans la galerie de 19, en attendant les
-    // fichiers HD originaux.
-    id: "maison-individuelle",
-    nom: null,
-    title: "Maison Individuelle",
-    subtitle: "Résidence contemporaine, Punaauia.",
-    category: "residentiel",
-    location: "Punaauia",
-    year: "2020",
-    surface: "250 m²",
-    mission: "Aménagement intérieur et décoration d'une maison individuelle",
-    description:
-      "Une oasis de modernité et de fraîcheur tropicale, où chaque détail est pensé pour évoquer un sentiment de sérénité et d'évasion — l'harmonie parfaite entre design contemporain et influences tropicales.",
-    cover: maisonIndividuellePhotos[0].src,
-    images: maisonIndividuellePhotos.map((p) => p.src),
-    photos: maisonIndividuellePhotos,
   },
   {
     // Fusion "Agence de communication" + "Concept" (retour de Nathalie,
@@ -479,19 +455,31 @@ export const projects = [
     // de Nathalie sur l'usage de ce document pour le site public. Dims
     // photos volontairement petites (640px) : résolution d'origine fournie,
     // plus basse que les autres projets — à signaler.
+    //
+    // Fusion (retour de Nathalie, mail du 2026-12-04) : "sage",
+    // "maison-particulière" et "maison-individuelle" étaient 3 fiches pour
+    // un seul et même projet d'après elle — regroupées ici sous "Maison
+    // Sage", photos combinées (sage + maison-particulière + Villa UUPA),
+    // nom affiché sur la couverture : "MAISON SAGE".
     id: "sage",
-    nom: "SAGE",
-    title: "Résidence privée",
+    nom: "MAISON SAGE",
+    title: "Maison Sage",
     subtitle: "Rénovation, Moorea.",
     category: "residentiel",
     location: "Moorea",
     surface: "200 m² habitables (terrain de 2100 m²)",
     mission: "Rénovation complète et aménagement intérieur, en collaboration avec l'atelier paysager Nature d'Art pour les extérieurs",
-    description:
+    body: [
       "Une rénovation complète qui rouvre les volumes et renoue avec les restanques en pierre de Moorea déjà en place — trois poumons de verdure, pensés avec l'atelier paysager Nature d'Art, infusent la maison jusque dans la bibliothèque et la salle de bain.",
-    cover: sagePhotos[0].src,
-    images: sagePhotos.map((p) => p.src),
-    photos: sagePhotos,
+      "L'objectif était de transformer les espaces sans les dénaturer, en leur apportant davantage de caractère, de profondeur et de respiration. Les matières naturelles, les lignes graphiques et les détails sur mesure viennent structurer les pièces tout en conservant une sensation de simplicité.",
+      "Mais le véritable fil conducteur du projet est la végétation. Les jardins deviennent de véritables éléments d'architecture. Ils s'invitent dans les espaces de vie, accompagnent les circulations et créent des perspectives depuis l'intérieur. Dans la salle de bains, le jardin tropical devient même une pièce à part entière : la douche s'ouvre sur un écrin végétal et minéral, offrant une expérience presque extérieure.",
+      "Dans la chambre, un mur graphique habillé de matière et souligné de détails métalliques donne une nouvelle identité à l'espace, tandis que les ouvertures et les perspectives maintiennent un lien permanent avec les extérieurs.",
+      "Nous avons ainsi transformé une maison aux volumes classiques en un lieu singulier, spacieux et vivant, où l'architecture intérieure dialogue en permanence avec la nature.",
+    ],
+    // Couverture : la piscine à débordement, la vue « effet wow » du brief.
+    cover: maisonPhotos[6].src,
+    images: [...maisonPhotos, ...sagePhotos, ...villaUupaPhotos].map((p) => p.src),
+    photos: [...maisonPhotos, ...sagePhotos, ...villaUupaPhotos],
   },
   {
     // "SDB Zen" (mail de Nathalie) = Salle de bains Claudia-Zen, citée dans
