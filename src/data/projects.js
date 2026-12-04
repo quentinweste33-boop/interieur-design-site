@@ -121,20 +121,25 @@ const niuPhotos = (() => {
   ];
 })();
 
+// Photos reçues en 640px seulement, comme pour SAGE : même traitement
+// (sur-échantillonnage IA ESPCN x4 + léger renforcement de netteté) pour
+// revenir au gabarit habituel du site (2000px) — demande de Quentin le
+// 2026-12-04, la couverture de "Maison Sage" (photo 07) paraissait trop
+// basse résolution pour l'effet premium recherché.
 const maisonPhotos = (() => {
   const f = "maison-particuliere";
   const t = "Maison particulière";
   return [
-    photo(f, "01", 427, 640, `${t} — cuisine : îlot sombre à plateau en bois brut et suspensions circulaires`),
-    photo(f, "02", 640, 427, `${t} — salon : grande verrière en acier noir sur le jardin, fauteuil et ottoman Eames`),
-    photo(f, "03", 427, 640, `${t} — salle à manger : suspensions sculpturales en rotin tressé au-dessus d'une table sombre`),
-    photo(f, "04", 640, 427, `${t} — jardin d'eau intérieur : bassin, cascade et mur végétal sous un brise-soleil en bois`),
-    photo(f, "05", 427, 640, `${t} — baie vitrée cadrant un tiki sculpté au cœur du jardin tropical`),
-    photo(f, "06", 640, 427, `${t} — chambre ouverte sur la terrasse et les bananiers, vue sur l'océan`),
-    photo(f, "07", 640, 427, `${t} — piscine à débordement et terrasse en bois face à l'océan et à l'île`),
-    photo(f, "08", 640, 427, `${t} — chambre : tête de lit graphique à liserés cuivrés`),
-    photo(f, "09", 640, 427, `${t} — cuisine : îlot en pierre sombre, plan de travail en bois brut et suspension circulaire`),
-    photo(f, "10", 640, 427, `${t} — salon bibliothèque sur mesure en bois, canapé gris et enceinte bleue`),
+    photo(f, "01", 1334, 2000, `${t} — cuisine : îlot sombre à plateau en bois brut et suspensions circulaires`),
+    photo(f, "02", 2000, 1334, `${t} — salon : grande verrière en acier noir sur le jardin, fauteuil et ottoman Eames`),
+    photo(f, "03", 1334, 2000, `${t} — salle à manger : suspensions sculpturales en rotin tressé au-dessus d'une table sombre`),
+    photo(f, "04", 2000, 1334, `${t} — jardin d'eau intérieur : bassin, cascade et mur végétal sous un brise-soleil en bois`),
+    photo(f, "05", 1334, 2000, `${t} — baie vitrée cadrant un tiki sculpté au cœur du jardin tropical`),
+    photo(f, "06", 2000, 1334, `${t} — chambre ouverte sur la terrasse et les bananiers, vue sur l'océan`),
+    photo(f, "07", 2000, 1334, `${t} — piscine à débordement et terrasse en bois face à l'océan et à l'île`),
+    photo(f, "08", 2000, 1334, `${t} — chambre : tête de lit graphique à liserés cuivrés`),
+    photo(f, "09", 2000, 1334, `${t} — cuisine : îlot en pierre sombre, plan de travail en bois brut et suspension circulaire`),
+    photo(f, "10", 2000, 1334, `${t} — salon bibliothèque sur mesure en bois, canapé gris et enceinte bleue`),
   ];
 })();
 
