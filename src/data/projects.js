@@ -234,10 +234,10 @@ const sagePhotos = (() => {
 })();
 
 // "Villa UUPA" : dossier renvoyé par Nathalie le 2026-12-04 (swisstransfer,
-// 7 fichiers) pour compléter la fiche fusionnée "Maison Sage" — voir plus
-// bas. 5 photos reçues dans ce lot ; la 1ère (vue d'ensemble salon/cuisine)
-// écartée car une personne en mouvement (floutée) est visible au second
-// plan, comme pour ATN (voir plus haut) — à réintégrer sur simple demande.
+// 7 fichiers) pour compléter la fiche fusionnée "Maison Sage". La 1ère
+// photo (vue d'ensemble salon/cuisine) montre une personne en mouvement
+// floutée au second plan, non identifiable — Nathalie a confirmé le
+// 2026-12-04 que ça ne posait pas de problème, réintégrée.
 // Lien réel avec la maison Sage/Nicolas-et-Manon non confirmé par Nathalie :
 // elle a demandé le regroupement, le style (bois clair, tiki, piscine à
 // débordement) est cohérent mais pas identique aux autres photos du
@@ -246,6 +246,7 @@ const villaUupaPhotos = (() => {
   const f = "villa-uupa";
   const t = "Villa UUPA";
   return [
+    photo(f, "01", 2576, 1800, `${t} — vue d'ensemble : salon, cuisine bleu nuit et salle à manger sous suspension en rotin tressé`),
     photo(f, "02", 2576, 1717, `${t} — cuisine : façade bleu nuit à liseré doré, niche en bois ouverte, four et réfrigérateur encastrés`),
     photo(f, "03", 2576, 1717, `${t} — cuisine, vue d'ensemble vers le salon et la bibliothèque vitrée`),
     photo(f, "04", 2576, 1772, `${t} — bureau : bibliothèque sur mesure, tiki sculpté, vue sur la piscine à débordement et l'océan`),
