@@ -267,6 +267,26 @@ const villaUupaPhotos = (() => {
   ];
 })();
 
+// La galerie (ProjectPhotoGallery) affiche en plein cadre toute photo
+// paysage >= 1600px et n'accole en duo 2 colonnes que les photos qui se
+// suivent et ne sont PAS dans ce cas. Une simple concaténation
+// maisonPhotos + sagePhotos + villaUupaPhotos (très majoritairement des
+// paysages HD depuis la mise à niveau de résolution du 2026-12-04) ne
+// laissait quasiment plus aucun duo 2 colonnes (24 photos sur 26 en plein
+// cadre à la suite) : effet "mur de grandes photos" signalé par Quentin
+// après avoir visité la fiche en ligne. Ordre réagencé ci-dessous pour
+// rapprocher les photos "portrait" deux par deux (5 duos répartis sur
+// toute la galerie) et retrouver l'alternance façon lauragonzalez.fr,
+// sans changer le contenu ni la provenance des photos.
+const sageGalleryPhotos = [
+  maisonPhotos[1], maisonPhotos[0], maisonPhotos[2], maisonPhotos[3],
+  maisonPhotos[5], maisonPhotos[6], maisonPhotos[7], maisonPhotos[8], maisonPhotos[9], maisonPhotos[4],
+  sagePhotos[0], sagePhotos[1], sagePhotos[2], sagePhotos[3],
+  sagePhotos[5], sagePhotos[4], sagePhotos[6], sagePhotos[7], sagePhotos[8], sagePhotos[9],
+  villaUupaPhotos[0], villaUupaPhotos[1], villaUupaPhotos[2], villaUupaPhotos[3],
+  sagePhotos[10], villaUupaPhotos[4],
+];
+
 const salleDeBainsClaudiaPhotos = (() => {
   const f = "salle-de-bains-claudia";
   const t = "Salle de bains Claudia";
@@ -492,8 +512,8 @@ export const projects = [
     ],
     // Couverture : la piscine à débordement, la vue « effet wow » du brief.
     cover: maisonPhotos[6].src,
-    images: [...maisonPhotos, ...sagePhotos, ...villaUupaPhotos].map((p) => p.src),
-    photos: [...maisonPhotos, ...sagePhotos, ...villaUupaPhotos],
+    images: sageGalleryPhotos.map((p) => p.src),
+    photos: sageGalleryPhotos,
   },
   {
     // "SDB Zen" (mail de Nathalie) = Salle de bains Claudia-Zen, citée dans
